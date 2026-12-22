@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Adattivo di Inglese (IELTS & CEFR)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --tutor-bg: #f8fafc;
+      --tutor-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 660px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .level-selector {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 12px 0 22px;
+    }
+
+    .level-btn {
+      padding: 12px 0;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .level-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .copy-status {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--success-text);
+      min-height: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .badges-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .badge-ielts {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 1rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.35;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn.correct {
+      border-color: #22c55e;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: #ef4444;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .feedback {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .feedback.err {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .result-scores {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 16px;
+      margin: 12px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .result-level {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .result-band {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .result-desc {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .stat-label {
+      width: 36px;
+      font-weight: 700;
+    }
+
+    .stat-bar-bg {
+      flex: 1;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .stat-num {
+      width: 56px;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .tutor-box {
+      background: var(--tutor-bg);
+      border: 1px solid var(--tutor-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tutor-box h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .tutor-box p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .tutor-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .tutor-alert {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Ottimizzazione smartphone */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+        align-items: flex-start;
+      }
+
+      .app {
+        padding: 18px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      .level-selector {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .level-btn {
+        padding: 14px 0;
+        font-size: 1rem;
+      }
+
+      .question-text {
+        font-size: 1.05rem;
+      }
+
+      .option-btn {
+        padding: 14px;
+        font-size: 0.98rem;
+      }
+
+      .top-bar {
+        font-size: 0.82rem;
+      }
+
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Schermata iniziale -->
+    <section id="start-screen">
+      <h1>Test Adattivo di Inglese</h1>
+      <p class="subtitle">
+        15 domande estratte da un database di <strong>100 quesiti</strong> graduati da <strong>A1</strong> a <strong>C2</strong>.
+        Ogni risposta aggiorna dinamicamente la stima <strong>IELTS (Band 2.0–9.0)</strong> in base alla difficoltà del quesito e adatta subito la domanda successiva.
+      </p>
+      <label style="font-size: 0.9rem; font-weight: 600;">Scegli il livello di partenza:</label>
+      <div class="level-selector" id="level-selector"></div>
+      <button class="btn" id="start-btn">Inizia il test</button>
+    </section>
+
+    <!-- Schermata quiz -->
+    <section id="quiz-screen" class="hidden">
+      <div class="top-bar">
+        <span id="question-counter">Domanda 1 di 15</span>
+        <div class="badges-wrap">
+          <span class="badge" id="current-level-badge">B1</span>
+          <span class="badge badge-ielts" id="current-band-badge">Band 5.0</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn hidden" id="next-btn">Prossima domanda</button>
+    </section>
+
+    <!-- Schermata risultati -->
+    <section id="result-screen" class="hidden">
+      <h1>Risultato del Test</h1>
+      <div class="result-scores">
+        <div class="result-level" id="final-level">B1</div>
+        <div class="result-band" id="final-band">IELTS ~5.0</div>
+      </div>
+      <p class="result-desc" id="final-desc"></p>
+      <div class="stats-list" id="stats-list"></div>
+
+      <div class="tutor-box">
+        <h2>Valutazione e suggerimenti per il tutor</h2>
+        <p id="tutor-summary"></p>
+        <ul id="tutor-tips"></ul>
+        <div class="tutor-alert hidden" id="tutor-alert"></div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="copy-btn">Copia riepilogo</button>
+        <button class="btn btn-whatsapp" id="whatsapp-btn">Invia su WhatsApp</button>
+      </div>
+      <div class="copy-status" id="copy-status"></div>
+
+      <button class="btn" id="restart-btn">Ricomincia il test</button>
+    </section>
+  </div>
+
+  <script>
+    const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    const TOTAL_QUESTIONS = 15;
+    // Opzionale: inserisci il tuo numero con prefisso senza "+" (es. "393331234567")
+    const TUTOR_WHATSAPP_NUMBER = "";
+
+    const LEVEL_BAND = {
+      A1: 2.5,
+      A2: 3.75,
+      B1: 4.75,
+      B2: 6.0,
+      C1: 7.5,
+      C2: 8.75
+    };
+
+    const LEVEL_DESCRIPTIONS = {
+      A1: "Principiante: comprende e usa espressioni familiari e frasi molto semplici per bisogni concreti.",
+      A2: "Elementare: gestisce scambi semplici e diretti su argomenti quotidiani e familiari.",
+      B1: "Intermedio: si orienta nella maggior parte delle situazioni di viaggio e sa descrivere esperienze e opinioni semplici.",
+      B2: "Intermedio superiore: comunica con buona fluidità e spontaneità su temi sia concreti sia astratti.",
+      C1: "Avanzato: usa la lingua in modo flessibile ed efficace per scopi sociali, accademici e professionali.",
+      C2: "Padronanza: comprende praticamente tutto con facilità e si esprime con precisione e sfumature complesse."
+    };
+
+    const TUTOR_GUIDANCE = {
+      A1: {
+        summary: "Lo studente è all'inizio del percorso o presenta lacune sulle strutture di base. Conviene costruire sicurezza con frasi brevi e input visivo.",
+        tips: [
+          "Focus grammaticale: verbo 'to be', 'have got', Present Simple, articoli, plurali, preposizioni di luogo e tempo base.",
+          "Impostazione lezione: alterna spiegazioni molto brevi a role-play quotidiani (presentarsi, ordinare, chiedere indicazioni).",
+          "Ritmo e materiali: usa frasi ad alta frequenza, audio lenti con trascrizione e ripassi rapidi di vocabolario a inizio lezione."
+        ]
+      },
+      A2: {
+        summary: "Le basi essenziali sono presenti, ma lo studente fatica ancora a collegare tempi verbali diversi o a uscire dalla routine comunicativa.",
+        tips: [
+          "Focus grammaticale: Past Simple vs Past Continuous, comparativi/superlativi, quantificatori (some/any/much/many), futuri base (going to/will).",
+          "Impostazione lezione: lavora su mini-storie al passato e dialoghi guidati su viaggi, lavoro e vita quotidiana.",
+          "Ritmo e materiali: introduci esercizi brevi di ascolto naturale e fai scrivere paragrafi da 6–8 righe per consolidare la sintassi."
+        ]
+      },
+      B1: {
+        summary: "Livello soglia solido per comunicare, ma spesso caratterizzato da errori ricorrenti su tempi composti, passivi e preposizioni.",
+        tips: [
+          "Focus grammaticale: Present Perfect (for/since/just/yet), first & second conditional, passivo base, discorso indiretto, gerundio vs infinito.",
+          "Impostazione lezione: sposta il focus verso conversazioni più aperte su opinioni, esperienze ed eventi futuri correggendo gli errori solo a fine intervento.",
+          "Ritmo e materiali: integra articoli brevi semplificati, video con sottotitoli in inglese e liste di collocations comuni."
+        ]
+      },
+      B2: {
+        summary: "Lo studente si esprime con buona autonomia. L'obiettivo ora è ridurre i calchi dall'italiano e aumentare precisione lessicale e naturalezza.",
+        tips: [
+          "Focus grammaticale: Past Perfect, third & mixed conditionals, modali di deduzione nel passato, verbi frasali, connettivi di contrasto.",
+          "Impostazione lezione: utilizza dibattiti, analisi di articoli di attualità o simulazioni lavorative/accademiche con feedback mirato su registro e sfumature.",
+          "Ritmo e materiali: spingi sull'uso di phrasal verbs, espressioni idiomatiche e testi autentici (podcast, editoria, TED Talks)."
+        ]
+      },
+      C1: {
+        summary: "Buona padronanza generale: le lezioni dovrebbero puntare su stile, efficacia argomentativa, registro formale/informale e strutture avanzate.",
+        tips: [
+          "Focus grammaticale: inversioni (hardly/not until), cleft sentences, subjunctive/unreal past, nominalizzazione e sfumature modali.",
+          "Impostazione lezione: sessioni basate su task complessi (presentazioni, riassunti critici, negoziazione) con correzioni molto selettive.",
+          "Ritmo e materiali: usa fonti autentiche non adattate (saggi, podcast specialistici, stampa internazionale) lavorando su sinonimi ad alta precisione."
+        ]
+      },
+      C2: {
+        summary: "Livello quasi madrelingua nella struttura. Conviene concentrarsi su micro-sfumature idiomatiche, registro culturale e rifinitura espressiva.",
+        tips: [
+          "Focus grammaticale: finezza stilistica, sintassi enfatica, elisioni, collocazioni rare e coesione testuale ad alto livello.",
+          "Impostazione lezione: conversazione ad alta complessità, analisi retorica, scrittura persuasiva e revisione di testi professionali/accademici.",
+          "Ritmo e materiali: punta su contenuti complessi (ironia, riferimenti culturali, letteratura, dibattiti specialistici) e feedback da editor."
+        ]
+      }
+    };
+
+    // 100 domande totali: A1(17), A2(17), B1(17), B2(17), C1(16), C2(16)
+    const QUESTION_BANK = {
+      A1: [
+        { q: "She ___ from Italy.", options: ["are", "is", "be", "am"], answer: 1 },
+        { q: "I ___ coffee every morning.", options: ["drinks", "drinking", "drink", "am drink"], answer: 2 },
+        { q: "Where ___ you live?", options: ["do", "does", "are", "is"], answer: 0 },
+        { q: "There ___ two cats in the garden.", options: ["is", "be", "have", "are"], answer: 3 },
+        { q: "This is ___ book.", options: ["I", "me", "my", "mine"], answer: 2 },
+        { q: "My brother ___ like tomatoes.", options: ["don't", "doesn't", "isn't", "not"], answer: 1 },
+        { q: "What time ___ the bus arrive?", options: ["do", "is", "does", "are"], answer: 2 },
+        { q: "We usually go to bed ___ 11 p.m.", options: ["in", "on", "at", "to"], answer: 2 },
+        { q: "Can you ___ English?", options: ["speak", "to speak", "speaking", "speaks"], answer: 0 },
+        { q: "Those are ___ keys on the table.", options: ["a", "an", "the", "one"], answer: 2 },
+        { q: "I have ___ apple in my bag.", options: ["a", "an", "some", "any"], answer: 1 },
+        { q: "___ old is your sister?", options: ["What", "Who", "How", "Where"], answer: 2 },
+        { q: "They ___ playing football right now.", options: ["is", "are", "do", "have"], answer: 1 },
+        { q: "My birthday is ___ May.", options: ["at", "on", "in", "by"], answer: 2 },
+        { q: "She has two ___.", options: ["childs", "child", "children", "childrens"], answer: 2 },
+        { q: "Look! It ___ outside.", options: ["rains", "is raining", "rain", "raining"], answer: 1 },
+        { q: "I'm sorry, I ___ understand.", options: ["am not", "no", "don't", "doesn't"], answer: 2 }
+      ],
+      A2: [
+        { q: "We ___ to London last summer.", options: ["go", "went", "gone", "going"], answer: 1 },
+        { q: "My brother is ___ than me.", options: ["tall", "more tall", "taller", "the tallest"], answer: 2 },
+        { q: "You ___ wear a helmet when you ride a motorbike.", options: ["must", "don't", "can't to", "might not"], answer: 0 },
+        { q: "She was cooking when the phone ___.", options: ["ring", "ringing", "rang", "has rung"], answer: 2 },
+        { q: "Have you got ___ milk left?", options: ["many", "any", "a", "few"], answer: 1 },
+        { q: "I ___ visit my grandparents next weekend.", options: ["am going to", "go to", "will to", "going"], answer: 0 },
+        { q: "There isn't ___ sugar in my tea.", options: ["many", "much", "a few", "several"], answer: 1 },
+        { q: "This is the ___ movie I've ever seen.", options: ["good", "better", "most good", "best"], answer: 3 },
+        { q: "Did you ___ the email I sent yesterday?", options: ["saw", "see", "seen", "seeing"], answer: 1 },
+        { q: "We stayed at home ___ it was raining.", options: ["because", "but", "so", "although"], answer: 0 },
+        { q: "He drives very ___.", options: ["careful", "care", "carefully", "more careful"], answer: 2 },
+        { q: "___ you ever been to Spain?", options: ["Do", "Did", "Are", "Have"], answer: 3 },
+        { q: "The shop closes ___ Friday evening.", options: ["at", "in", "on", "for"], answer: 2 },
+        { q: "Would you like ___ water?", options: ["some", "any", "a", "many"], answer: 0 },
+        { q: "She ___ born in 2002.", options: ["is", "was", "were", "has been"], answer: 1 },
+        { q: "I need to buy a ___ of shoes.", options: ["couple", "piece", "pair", "set"], answer: 2 },
+        { q: "You ___ take photos in this museum; it's forbidden.", options: ["don't have to", "mustn't", "needn't", "shouldn't to"], answer: 1 }
+      ],
+      B1: [
+        { q: "If it rains tomorrow, we ___ the trip.", options: ["cancel", "will cancel", "would cancel", "cancelled"], answer: 1 },
+        { q: "I have lived in Rome ___ 2021.", options: ["for", "during", "since", "from"], answer: 2 },
+        { q: "The report ___ by the manager yesterday.", options: ["was signed", "signed", "has signed", "is signing"], answer: 0 },
+        { q: "She asked me where ___.", options: ["do I work", "did I work", "I worked", "worked I"], answer: 2 },
+        { q: "I'm not used ___ up so early.", options: ["to get", "getting", "to getting", "get"], answer: 2 },
+        { q: "If I had more free time, I ___ a new language.", options: ["learn", "will learn", "would learn", "learned"], answer: 2 },
+        { q: "That's the woman ___ helped me find the station.", options: ["which", "who", "whose", "where"], answer: 1 },
+        { q: "He has worked here ___ five years.", options: ["since", "for", "during", "ago"], answer: 1 },
+        { q: "You ___ worry about the bill; I'll pay.", options: ["mustn't", "don't have to", "can't", "shouldn't to"], answer: 1 },
+        { q: "I forgot ___ the door before leaving.", options: ["lock", "locking", "to lock", "locked"], answer: 2 },
+        { q: "She enjoys ___ in the mountains.", options: ["to hike", "hike", "hiking", "hiked"], answer: 2 },
+        { q: "We've been waiting ___ over an hour.", options: ["since", "from", "for", "until"], answer: 2 },
+        { q: "They ___ their car repaired at the moment.", options: ["are having", "have had", "had", "were having"], answer: 0 },
+        { q: "The match was cancelled ___ the heavy fog.", options: ["because", "due to", "although", "despite"], answer: 1 },
+        { q: "He looks ___ his father — they have the same eyes.", options: ["like", "as", "such", "so"], answer: 0 },
+        { q: "I ___ swim well when I was a child, but now I can.", options: ["can't", "couldn't", "mustn't", "shouldn't"], answer: 1 },
+        { q: "Please turn ___ the radio; it's too loud.", options: ["up", "on", "down", "in"], answer: 2 }
+      ],
+      B2: [
+        { q: "By the time we arrived, the film ___.", options: ["already started", "had already started", "has already started", "would already start"], answer: 1 },
+        { q: "He denied ___ the confidential files.", options: ["to leak", "leak", "leaking", "have leaked"], answer: 2 },
+        { q: "If I had studied harder, I ___ the exam.", options: ["would pass", "will have passed", "passed", "would have passed"], answer: 3 },
+        { q: "Despite ___ tired, she finished the presentation.", options: ["she was", "being", "of being", "to be"], answer: 1 },
+        { q: "It's high time we ___ a serious decision.", options: ["make", "will make", "made", "have made"], answer: 2 },
+        { q: "He can't ___ left the office yet; his coat is still here.", options: ["has", "have", "had", "be"], answer: 1 },
+        { q: "I wish I ___ so much money yesterday.", options: ["didn't spend", "haven't spent", "hadn't spent", "wouldn't spend"], answer: 2 },
+        { q: "The flight was delayed ___ the air traffic control strike.", options: ["owing to", "despite", "although", "even though"], answer: 0 },
+        { q: "She suggested ___ a short break before continuing.", options: ["to take", "take", "taking", "taken"], answer: 2 },
+        { q: "No sooner had we sat down ___ the lights went out.", options: ["when", "than", "that", "then"], answer: 1 },
+        { q: "They accused him ___ cheating in the test.", options: ["for", "with", "of", "about"], answer: 2 },
+        { q: "You'd better ___ early if you want to avoid traffic.", options: ["leave", "to leave", "leaving", "left"], answer: 0 },
+        { q: "This time next week, I ___ on a beach in Greece.", options: ["will lie", "lie", "will be lying", "am lying"], answer: 2 },
+        { q: "I'm looking forward ___ you at the conference.", options: ["to see", "seeing", "to seeing", "see"], answer: 2 },
+        { q: "She's not as outgoing ___ her sister.", options: ["than", "as", "like", "so"], answer: 1 },
+        { q: "He managed to ___ across his point clearly.", options: ["put", "get", "take", "bring"], answer: 1 },
+        { q: "The contract is said ___ signed last Tuesday.", options: ["to be", "to have been", "having been", "being"], answer: 1 }
+      ],
+      C1: [
+        { q: "Hardly ___ the office when it started pouring.", options: ["I had left", "had I left", "I left", "did I left"], answer: 1 },
+        { q: "The policy was introduced ___ reducing urban congestion.", options: ["with a view to", "in order for", "so as to", "for the purpose"], answer: 0 },
+        { q: "She spoke so eloquently that she ___ the entire audience.", options: ["won over", "put off", "fell through", "gave in"], answer: 0 },
+        { q: "Not until he apologized ___ to speak to him again.", options: ["she agreed", "agreed she", "did she agree", "would agree she"], answer: 2 },
+        { q: "I would rather you ___ me before making the reservation.", options: ["consult", "had consulted", "would consult", "consulting"], answer: 1 },
+        { q: "It is essential that every applicant ___ the guidelines carefully.", options: ["reads", "read", "is reading", "will read"], answer: 1 },
+        { q: "Were I ___ in your position, I would renegotiate the terms.", options: ["being", "am", "to be", "be"], answer: 2 },
+        { q: "She is widely regarded ___ one of the leading experts in the field.", options: ["for", "like", "as", "to be"], answer: 2 },
+        { q: "The project fell ___ due to a lack of long-term funding.", options: ["through", "down", "over", "out"], answer: 0 },
+        { q: "___ the weather was atrocious, the event went ahead as scheduled.", options: ["Despite", "Even though", "In spite of", "Nevertheless"], answer: 1 },
+        { q: "He has a remarkable knack ___ turning complex data into simple stories.", options: ["for", "of", "at", "in"], answer: 0 },
+        { q: "Only by working together ___ solve this crisis.", options: ["we can", "can we", "we will", "do we can"], answer: 1 },
+        { q: "They finally came ___ with a viable solution after hours of debate.", options: ["up", "out", "over", "along"], answer: 0 },
+        { q: "So compelling ___ her evidence that the board reversed its decision.", options: ["it was", "was", "were", "did"], answer: 1 },
+        { q: "He kept ___ his colleague's comments during the meeting.", options: ["brushing off", "taking in", "calling off", "setting out"], answer: 0 },
+        { q: "You might ___ told me you were going to be late!", options: ["have", "had", "be", "to have"], answer: 0 }
+      ],
+      C2: [
+        { q: "His explanation was so ___ that nobody grasped his actual point.", options: ["lucid", "convoluted", "candid", "succinct"], answer: 1 },
+        { q: "Little ___ the profound impact her discovery would have.", options: ["she realized", "did she realize", "had she realized", "was she realizing"], answer: 1 },
+        { q: "The committee reached a consensus, ___ with several reservations.", options: ["albeit", "whereas", "lest", "whereby"], answer: 0 },
+        { q: "Had it not been for his timely intervention, the deal ___.", options: ["collapsed", "would collapse", "would have collapsed", "had collapsed"], answer: 2 },
+        { q: "The argument rests on a rather ___ assumption that deserves scrutiny.", options: ["tenuous", "palpable", "resilient", "ubiquitous"], answer: 0 },
+        { q: "She wrote a ___ critique that left no aspect of the proposal unexamined.", options: ["cursory", "scathing", "trite", "tepid"], answer: 1 },
+        { q: "He spoke quietly ___ he should wake the sleeping child.", options: ["unless", "provided", "lest", "whereas"], answer: 2 },
+        { q: "The company introduced a scheme ___ employees could buy shares at a discount.", options: ["whereby", "thereby", "albeit", "nonetheless"], answer: 0 },
+        { q: "His remarks were seen as a ___ attempt to deflect blame.", options: ["blatant", "benevolent", "cogent", "frugal"], answer: 0 },
+        { q: "Far ___ it from me to criticize, but the schedule seems unrealistic.", options: ["be", "is", "was", "being"], answer: 0 },
+        { q: "The senator's speech was full of empty ___ that failed to move voters.", options: ["platitudes", "nuances", "facets", "axioms"], answer: 0 },
+        { q: "Not a single word ___ about the merger until the official announcement.", options: ["was leaked", "leaked", "did leak", "had leaked"], answer: 0 },
+        { q: "Such ___ the uproar that the minister was forced to issue a retraction.", options: ["was", "it was", "did", "is"], answer: 0 },
+        { q: "Her ___ nature makes it difficult for her to delegate responsibility.", options: ["fastidious", "indolent", "gregarious", "capricious"], answer: 0 },
+        { q: "The agreement was reached only after ___ negotiations lasting three days.", options: ["protracted", "ephemeral", "amiable", "cursory"], answer: 0 },
+        { q: "In light of the new evidence, the previous ruling appears entirely ___.", options: ["untenable", "inevitable", "palatable", "coherent"], answer: 0 }
+      ]
+    };
+
+    let selectedStartLevel = 2; // B1 di default
+    let abilityScore = LEVEL_BAND.B1;
+    let questionsAsked = 0;
+    let usedIndices = {};
+    let stats = {};
+    let currentQuestion = null;
+    let lastSummaryText = "";
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const levelSelector = document.getElementById("level-selector");
+    const questionCounter = document.getElementById("question-counter");
+    const currentLevelBadge = document.getElementById("current-level-badge");
+    const currentBandBadge = document.getElementById("current-band-badge");
+    const progressBar = document.getElementById("progress-bar");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedback = document.getElementById("feedback");
+    const nextBtn = document.getElementById("next-btn");
+    const copyBtn = document.getElementById("copy-btn");
+    const whatsappBtn = document.getElementById("whatsapp-btn");
+    const copyStatus = document.getElementById("copy-status");
+
+    LEVELS.forEach((lvl, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "level-btn" + (idx === selectedStartLevel ? " active" : "");
+      btn.textContent = lvl;
+      btn.addEventListener("click", () => {
+        selectedStartLevel = idx;
+        document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+      levelSelector.appendChild(btn);
+    });
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+    nextBtn.addEventListener("click", loadNextQuestion);
+    copyBtn.addEventListener("click", copySummary);
+    whatsappBtn.addEventListener("click", sendWhatsApp);
+
+    function bandToCEFR(band) {
+      if (band < 3.25) return "A1";
+      if (band < 4.25) return "A2";
+      if (band < 5.25) return "B1";
+      if (band < 6.75) return "B2";
+      if (band < 8.25) return "C1";
+      return "C2";
+    }
+
+    function roundToHalfBand(score) {
+      const clamped = Math.max(2.0, Math.min(9.0, score));
+      return (Math.round(clamped * 2) / 2).toFixed(1);
+    }
+
+    function startQuiz() {
+      abilityScore = LEVEL_BAND[LEVELS[selectedStartLevel]];
+      questionsAsked = 0;
+      usedIndices = {};
+      stats = {};
+      copyStatus.textContent = "";
+
+      LEVELS.forEach(lvl => {
+        usedIndices[lvl] = [];
+        stats[lvl] = { correct: 0, total: 0 };
+      });
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      loadNextQuestion();
+    }
+
+    function pickQuestionFromLevel(levelIdx) {
+      const lvl = LEVELS[levelIdx];
+      const pool = QUESTION_BANK[lvl];
+      const available = pool
+        .map((item, idx) => ({ item, idx }))
+        .filter(entry => !usedIndices[lvl].includes(entry.idx));
+
+      if (available.length === 0) return null;
+
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      usedIndices[lvl].push(chosen.idx);
+      return { ...chosen.item, level: lvl, band: LEVEL_BAND[lvl] };
+    }
+
+    function getNextAvailableQuestion() {
+      const targetIdx = LEVELS.indexOf(bandToCEFR(abilityScore));
+      let q = pickQuestionFromLevel(targetIdx);
+      if (q) return q;
+
+      for (let offset = 1; offset < LEVELS.length; offset++) {
+        if (targetIdx - offset >= 0) {
+          q = pickQuestionFromLevel(targetIdx - offset);
+          if (q) return q;
+        }
+        if (targetIdx + offset < LEVELS.length) {
+          q = pickQuestionFromLevel(targetIdx + offset);
+          if (q) return q;
+        }
+      }
+      return null;
+    }
+
+    function loadNextQuestion() {
+      if (questionsAsked >= TOTAL_QUESTIONS) {
+        showResults();
+        return;
+      }
+
+      currentQuestion = getNextAvailableQuestion();
+      if (!currentQuestion) {
+        showResults();
+        return;
+      }
+
+      questionsAsked++;
+      questionCounter.textContent = `Domanda ${questionsAsked} di ${TOTAL_QUESTIONS}`;
+      currentLevelBadge.textContent = currentQuestion.level;
+      currentBandBadge.textContent = `Band ${abilityScore.toFixed(2)}`;
+      progressBar.style.width = `${((questionsAsked - 1) / TOTAL_QUESTIONS) * 100}%`;
+
+      questionText.textContent = currentQuestion.q;
+      optionsContainer.innerHTML = "";
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      nextBtn.classList.add("hidden");
+
+      currentQuestion.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(idx, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, clickedBtn) {
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => (b.disabled = true));
+
+      const isCorrect = selectedIdx === currentQuestion.answer;
+      const lvl = currentQuestion.level;
+      stats[lvl].total++;
+
+      const qBand = currentQuestion.band;
+      const expected = 1 / (1 + Math.pow(10, (qBand - abilityScore) / 2.2));
+      const kFactor = 1.45 - ((questionsAsked - 1) / TOTAL_QUESTIONS) * 0.7;
+      const actual = isCorrect ? 1 : 0;
+      const delta = kFactor * (actual - expected);
+
+      const previousBand = abilityScore;
+      abilityScore = Math.max(2.0, Math.min(9.0, abilityScore + delta));
+      const appliedDelta = abilityScore - previousBand;
+      const sign = appliedDelta >= 0 ? "+" : "";
+      const nextEstimatedLevel = bandToCEFR(abilityScore);
+
+      currentBandBadge.textContent = `Band ${abilityScore.toFixed(2)}`;
+
+      if (isCorrect) {
+        stats[lvl].correct++;
+        clickedBtn.classList.add("correct");
+        feedback.className = "feedback show ok";
+        feedback.textContent =
+          `Corretto! (${sign}${appliedDelta.toFixed(2)} → Band ${abilityScore.toFixed(2)}, fascia ${nextEstimatedLevel})`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        buttons[currentQuestion.answer].classList.add("correct");
+        feedback.className = "feedback show err";
+        feedback.textContent =
+          `Sbagliato. Risposta corretta: "${currentQuestion.options[currentQuestion.answer]}". ` +
+          `(${sign}${appliedDelta.toFixed(2)} → Band ${abilityScore.toFixed(2)}, fascia ${nextEstimatedLevel})`;
+      }
+
+      progressBar.style.width = `${(questionsAsked / TOTAL_QUESTIONS) * 100}%`;
+      nextBtn.textContent =
+        questionsAsked >= TOTAL_QUESTIONS ? "Vedi il risultato" : "Prossima domanda";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function buildSummaryText(finalLvl, finalBandStr, weakLowerLevels) {
+      const scoreLines = LEVELS
+        .filter(lvl => stats[lvl].total > 0)
+        .map(lvl => {
+          const s = stats[lvl];
+          const pct = Math.round((s.correct / s.total) * 100);
+          return `- ${lvl}: ${s.correct}/${s.total} (${pct}%)`;
+        });
+
+      const guide = TUTOR_GUIDANCE[finalLvl];
+      const tipLines = guide.tips.map(t => `- ${t}`);
+
+      const lines = [
+        "Risultato Test Adattivo di Inglese",
+        `Livello CEFR: ${finalLvl}`,
+        `Stima IELTS: ~${finalBandStr}`,
+        "",
+        "Punteggi per fascia:",
+        ...scoreLines,
+        "",
+        "Valutazione per il tutor:",
+        guide.summary,
+        ...tipLines
+      ];
+
+      if (weakLowerLevels.length > 0) {
+        lines.push(
+          "",
+          `Nota sulle basi: incertezze in ${weakLowerLevels.join(", ")}. Consigliato ripasso mirato prima di avanzare.`
+        );
+      }
+
+      return lines.join("\n");
+    }
+
+    function copySummary() {
+      if (!lastSummaryText) return;
+
+      const onSuccess = () => {
+        copyStatus.textContent = "Riepilogo copiato negli appunti!";
+        setTimeout(() => { copyStatus.textContent = ""; }, 3000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryText).then(onSuccess).catch(() => {
+          fallbackCopy(lastSummaryText, onSuccess);
+        });
+      } else {
+        fallbackCopy(lastSummaryText, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        callback();
+      } catch (err) {
+        copyStatus.textContent = "Impossibile copiare automaticamente.";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function sendWhatsApp() {
+      if (!lastSummaryText) return;
+      const baseUrl = TUTOR_WHATSAPP_NUMBER
+        ? `https://wa.me/${TUTOR_WHATSAPP_NUMBER}`
+        : "https://wa.me/";
+      const url = `${baseUrl}?text=${encodeURIComponent(lastSummaryText)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      copyStatus.textContent = "";
+
+      const finalBandStr = roundToHalfBand(abilityScore);
+      const finalLvl = bandToCEFR(abilityScore);
+      const finalIdx = LEVELS.indexOf(finalLvl);
+
+      document.getElementById("final-level").textContent = finalLvl;
+      document.getElementById("final-band").textContent = `IELTS ~${finalBandStr}`;
+      document.getElementById("final-desc").textContent = LEVEL_DESCRIPTIONS[finalLvl];
+
+      const statsList = document.getElementById("stats-list");
+      statsList.innerHTML = "";
+
+      const weakLowerLevels = [];
+
+      LEVELS.forEach((lvl, idx) => {
+        const s = stats[lvl];
+        if (s.total === 0) return;
+
+        const pct = Math.round((s.correct / s.total) * 100);
+        if (idx < finalIdx && pct < 60) {
+          weakLowerLevels.push(`${lvl} (${s.correct}/${s.total})`);
+        }
+
+        const row = document.createElement("div");
+        row.className = "stat-row";
+        row.innerHTML = `
+          <span class="stat-label">${lvl}</span>
+          <div class="stat-bar-bg">
+            <div class="stat-bar-fill" style="width: ${pct}%"></div>
+          </div>
+          <span class="stat-num">${s.correct}/${s.total}</span>
+        `;
+        statsList.appendChild(row);
+      });
+
+      const guide = TUTOR_GUIDANCE[finalLvl];
+      document.getElementById("tutor-summary").textContent = guide.summary;
+
+      const tipsEl = document.getElementById("tutor-tips");
+      tipsEl.innerHTML = "";
+      guide.tips.forEach(tip => {
+        const li = document.createElement("li");
+        li.textContent = tip;
+        tipsEl.appendChild(li);
+      });
+
+      const alertEl = document.getElementById("tutor-alert");
+      if (weakLowerLevels.length > 0) {
+        alertEl.textContent =
+          `Nota sulle basi: sono emerse incertezze in ${weakLowerLevels.join(", ")}. ` +
+          `Conviene dedicare la prima lezione a un ripasso mirato di quei livelli prima di avanzare.`;
+        alertEl.classList.remove("hidden");
+      } else {
+        alertEl.classList.add("hidden");
+      }
+
+      lastSummaryText = buildSummaryText(finalLvl, finalBandStr, weakLowerLevels);
+    }
+  </script>
+</body>
+</html>
